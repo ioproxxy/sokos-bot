@@ -8,7 +8,7 @@ const API = process.env.API_BASE;
 // Start command
 bot.start((ctx) => {
   ctx.reply(
-    "Welcome to Sokos Kenya 🛒\n\nType /search <item> to find products."
+    "Welcome to Sokos Kenya 🛍\n\nType /search <item> to find products."
   );
 });
 
@@ -36,9 +36,23 @@ bot.command('search', async (ctx) => {
 
     ctx.reply(message);
   } catch (err) {
-    console.log(err);
-    ctx.reply("Error fetching products.");
+    console.error(err);
+    ctx.reply("Error fetching products. Please try again later.");
   }
+});
+
+// Help command
+bot.command('help', (ctx) => {
+  ctx.reply(
+    "Welcome to Sokos Kenya 🛍\n\n" +
+    "Type /search <item> to find products.\n" +
+    "Type /start to get started."
+  );
+});
+
+// Error handling for all other commands
+bot.on('message', async (ctx) => {
+  ctx.reply("Invalid command. Type /help for more information.");
 });
 
 bot.launch();
