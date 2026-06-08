@@ -6,7 +6,7 @@ const bot = new Telegraf(process.env.TELEGRAM_TOKEN);
 const API = process.env.API_BASE || "https://sokos.co.ke/api";
 
 // ======================
-// START COMMAND
+// START COMMAND here
 // ======================
 bot.start((ctx) => {
   ctx.reply(
